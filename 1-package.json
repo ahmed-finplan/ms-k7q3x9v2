@@ -1,0 +1,47 @@
+{
+  "name": "moghazy-studio",
+  "version": "0.2.0",
+  "description": "Katab Studio - CapCut-style video editor with Arabic auto subtitles",
+  "main": "main.js",
+  "author": "Ahmed",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --x64 --publish never",
+    "release": "electron-builder --win nsis --x64 --publish always"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.ahmed.moghazystudio",
+    "productName": "MoghazyStudio",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "ahmed-finplan",
+      "repo": "ms-k7q3x9v2",
+      "releaseType": "release"
+    }
+  }
+}
